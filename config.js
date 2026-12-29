@@ -1,4 +1,4 @@
-// Quando o app estiver publicado, cole o endereço entre as aspas. Exemplo:
-// "https://play.google.com/store/apps/details?id=br.app.folionutri.nativo"
-// Vazio: o site mostra o e-mail de contato no lugar do botão de baixar.
-window.GOMO_DOWNLOAD = "";
+// Correio do Gomo (Google Apps Script). Vazio: a inscrição abre o app de e-mail da pessoa.
+window.GOMO_CORREIO = "";
+// Versão para baixar. Trocar os quatro valores a cada versão nova.
+window.GOMO_VERSAO = { nome: "", mb: 0, apk: "", sha: "" };
