@@ -33,7 +33,7 @@
     const email = $("email").value.trim().toLowerCase();
     if (!/^[a-z0-9._%+-]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,24}$/.test(email)) { erro("Confira o e-mail. Ele precisa ser parecido com nome@exemplo.com."); $("email").focus(); return; }
     if (!$("ok").checked) { erro("Falta marcar que você tem 18 anos ou mais."); $("ok").focus(); return; }
-    if (!correio) { porEmail(email); pronto("Seu app de e-mail abriu com a mensagem pronta. É só enviar. Se não abriu, escreva para " + MAIL + "."); return; }
+    if (!correio) { porEmail(email); $("pronto").querySelector("h2").textContent = "Falta só enviar"; pronto("Seu app de e-mail abriu com a mensagem pronta. É só enviar. Se não abriu, escreva para " + MAIL + "."); return; }
     const b = $("enviar"); b.disabled = true; b.textContent = "Enviando…";
         try {
       const r = await fetch(correio, { method: "POST", body: JSON.stringify({ a: "testar", e: email, nome: $("nome").value.trim(), site: $("site").value, maior: true, aceito: true }), signal: AbortSignal.timeout(25000) });
