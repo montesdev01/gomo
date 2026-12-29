@@ -42,6 +42,7 @@
     } catch (x) {
       if (x && x.erro === "email") erro("Confira o e-mail. Ele precisa ser parecido com nome@exemplo.com.");
       else if (x && x.erro === "lotado") erro("As 100 vagas foram preenchidas. Escreva para " + MAIL + " se quiser entrar na próxima turma.");
+      else if (x && x.erro === "fim") erro("O teste terminou. Obrigado por querer participar!");
       else if (x && x.erro === "cheio") erro("Os convites de hoje acabaram. Tente de novo amanhã.");
       else erro("O convite não saiu agora. Tente de novo ou escreva para " + MAIL + ".");
       b.disabled = false; b.textContent = "Tentar de novo";
