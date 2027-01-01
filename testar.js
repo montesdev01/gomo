@@ -27,7 +27,7 @@
   // inscrição
   const erro = t => { $("erro").textContent = t; };
   const pronto = t => { $("entrar").hidden = true; $("pronto").hidden = false; $("pronto-texto").textContent = t; $("pronto").focus(); };
-  const porEmail = email => { location.href = `mailto:${MAIL}?subject=${encodeURIComponent("Quero testar o Gomo")}&body=${encodeURIComponent(`Quero testar o Gomo.\nMeu nome: ${$("nome").value.trim()}\nMeu e-mail: ${email}\nTenho 18 anos ou mais e aceito receber e-mails sobre o teste.`)}`; };
+  const porEmail = email => { location.href = `mailto:${MAIL}?subject=${encodeURIComponent("Quero testar o Gomo")}&body=${encodeURIComponent(`Quero testar o Gomo.\nMeu nome: ${$("nome").value.trim()}\nMeu e-mail: ${email}\nMeu celular: ${$("celular").value.trim()}\nTenho 18 anos ou mais e aceito receber e-mails sobre o teste.`)}`; };
   $("entrar").addEventListener("submit", async e => {
     e.preventDefault(); erro("");
     const email = $("email").value.trim().toLowerCase();
@@ -36,15 +36,15 @@
     if (!correio) { porEmail(email); $("pronto").querySelector("h2").textContent = "Falta só enviar"; pronto("Seu app de e-mail abriu com a mensagem pronta. É só enviar. Se não abriu, escreva para " + MAIL + "."); return; }
     const b = $("enviar"); b.disabled = true; b.textContent = "Enviando…";
         try {
-      const r = await fetch(correio, { method: "POST", body: JSON.stringify({ a: "testar", e: email, nome: $("nome").value.trim(), site: $("site").value, maior: true, aceito: true }), signal: AbortSignal.timeout(25000) });
+      const r = await fetch(correio, { method: "POST", body: JSON.stringify({ a: "testar", e: email, nome: $("nome").value.trim(), celular: $("celular").value.trim(), sobre: $("sobre").value.trim(), site: $("site").value, maior: true, aceito: true, ...await gomoEsforco(email) }), signal: AbortSignal.timeout(25000) });
       const j = await r.json(); if (!j.ok) throw j;
-      pronto("Mandei para " + email + ".");
+      pronto("Uma pessoa lê cada pedido. Se for aprovado, o convite chega em " + email + ".");
     } catch (x) {
       if (x && x.erro === "email") erro("Confira o e-mail. Ele precisa ser parecido com nome@exemplo.com.");
       else if (x && x.erro === "lotado") erro("As 100 vagas foram preenchidas. Escreva para " + MAIL + " se quiser entrar na próxima turma.");
       else if (x && x.erro === "fim") erro("O teste terminou. Obrigado por querer participar!");
-      else if (x && x.erro === "cheio") erro("Os convites de hoje acabaram. Tente de novo amanhã.");
-      else erro("O convite não saiu agora. Tente de novo ou escreva para " + MAIL + ".");
+      else if (x && x.erro === "cheio") erro("Chegaram muitos pedidos hoje. Tente de novo amanhã.");
+      else erro("O pedido não saiu agora. Tente de novo ou escreva para " + MAIL + ".");
       b.disabled = false; b.textContent = "Tentar de novo";
     }
   });

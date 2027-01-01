@@ -138,3 +138,5 @@ code{font:500 14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;co
 .teste :is(textarea,select){width:100%;min-height:58px;border-radius:14px;border:2px solid #4a4e55;background:#101113;color:#fff;font:500 18px/1.4 Archivo,system-ui,sans-serif;padding:14px 16px}.teste textarea{min-height:112px;resize:vertical}.teste :is(textarea,select):focus{outline:0;border-color:var(--laranja)}
 .teste .dica{margin:-6px 0 0;padding:0;font-size:15px;color:#b9bdc4}.urgente{margin-top:26px;border:2px solid var(--laranja);border-radius:18px;padding:20px 22px}.urgente h2{margin:0 0 8px;font-size:23px}.urgente p{margin:0;padding:0;color:#d5d7db}.fones{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}.fones a{color:#fff;font-weight:700}
 @media(max-width:860px){.denuncia .dentro{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:32px}}
+@media(min-width:861px){.abre .texto>p{max-width:440px}}
+.folha{overflow-wrap:break-word}

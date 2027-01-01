@@ -15,7 +15,7 @@
     if (!$("verdade").checked) return erro("Falta confirmar que o relato é verdade.", "verdade");
     const b = $("enviar"); b.disabled = true; b.textContent = "Enviando…";
     try {
-      const r = await fetch(correio, { method: "POST", body: JSON.stringify({ a: "denunciar", m: v("motivo"), onde: v("onde"), conta: v("conta"), papel: v("papel"), nome: v("nome"), e: email, site: $("site").value, verdade: true }), signal: AbortSignal.timeout(30000) });
+      const r = await fetch(correio, { method: "POST", body: JSON.stringify({ a: "denunciar", m: v("motivo"), onde: v("onde"), conta: v("conta"), papel: v("papel"), nome: v("nome"), e: email, site: $("site").value, verdade: true, ...await gomoEsforco(email) }), signal: AbortSignal.timeout(30000) });
       const j = await r.json(); if (!j.ok) throw j;
       $("denuncia").hidden = true; $("pronto").hidden = false; $("pronto-texto").textContent = "Protocolo " + j.protocolo + ". Respondemos até " + j.prazo + "."; $("pronto").focus();
     } catch (x) {
